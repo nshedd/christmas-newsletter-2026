@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Goldenbergs | Christmas Newsletter</title>
+  <style>
+    /* QUICK EDIT GUIDE
+       1. Change the words inside <header>, <section>, and <footer> below.
+       2. Replace each photo placeholder with the example <img> beside it.
+       3. Copy an entire <section class="story"> to add another story.
+       4. Add paragraphs inside .story-text; they stack automatically.
+       5. Add images inside .photo, or copy a .story-row for another pair.
+       6. Change these colors to customize the whole page.
+       This file works offline: no fonts, libraries, or scripts to install. */
+    :root {
+      --blue: #87a7b3;
+      --ivory: #fffbed;
+      --ink: #253f3b;
+      --leaf: #536f58;
+      --light-leaf: #b8c887;
+      --berry: #df7967;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 16px;
+      background: #ffffff;
+      color: var(--ivory);
+      font-family: Georgia, 'Times New Roman', serif;
+      line-height: 1.65;
+    }
+    .newsletter {
+      position: relative;
+      max-width: 900px;
+      margin: auto;
+      /* Adjust the first value to change space above and below the text. */
+      padding: 150px 80px;
+      overflow: hidden;
+      background: var(--blue);
+      box-shadow: 0 12px 45px #253f3b18;
+    }
+    /* Transparent watercolor PNG. Keep holly-border.png beside this file.
+       The same image is rotated for the bottom border. */
+    .botanical {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: auto;
+      pointer-events: none;
+    }
+    .botanical-top { top: 0; }
+    .botanical-bottom { bottom: 0; transform: rotate(180deg); }
+    header, main, footer { position: relative; z-index: 1; }
+    header { text-align: center; margin-bottom: 52px; }
+    .eyebrow {
+      margin: 0 0 14px;
+      font: 11px/1.5 Arial, sans-serif;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    h1 { margin: 0; font-size: clamp(36px, 6vw, 58px); font-weight: normal; line-height: 1.15; }
+    .subtitle { margin: 16px 0 0; font-size: 20px; font-style: italic; }
+    .intro { max-width: 530px; margin: 28px auto 0; font-size: 17px; }
+    /* Each row contains a floating photo group. Text flows beside it,
+       then fills the whole row below it. Paragraphs remain stacked.
+       flow-root keeps the next row from wrapping around this row's photos. */
+    .story {
+      padding: 32px 0;
+      border-top: 1px solid #fffbed55;
+    }
+    .story-row {
+      --photo-gap: 28px;
+      --photo-share: 0.35;
+      display: flow-root;
+    }
+    .story-row + .story-row { margin-top: 28px; }
+    .story-row > .photo {
+      float: left;
+      width: calc((100% - var(--photo-gap)) * var(--photo-share));
+      margin: 0 var(--photo-gap) 16px 0;
+    }
+    /* Count div rows only, so the section heading does not change alternation. */
+    .story-row:nth-of-type(even) > .photo {
+      float: right;
+      margin: 0 0 16px var(--photo-gap);
+    }
+    /* Keep the larger widths for landscapes and photo groups. */
+    .story-row:has(.photo-landscape > img:only-child) { --photo-share: 0.45; }
+    .story-row:has(.photo > img:nth-of-type(2)) { --photo-share: 0.6; }
+    /* Keep this a normal block so its text can wrap beneath the float. */
+    .story-text { overflow-wrap: break-word; }
+    /* Photos keep their original proportions without cropping/stretching.
+       Add more <img> tags inside a figure to show them side by side. */
+    .photo {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      align-items: start;
+      gap: 12px;
+      min-width: 0;
+      margin: 0;
+      color: var(--ink);
+    }
+    /* Two photos across the top, with a landscape photo below both. */
+    .photo.photo-camping {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .photo-camping > .photo-bottom { grid-column: 1 / -1; }
+    .photo img, .photo .placeholder {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 6px solid var(--ivory);
+      box-shadow: 0 4px 12px #253f3b18;
+    }
+    /* Optional: class="photo photo-wide" on a figure puts the photos
+       above the text across the full row, useful for panoramic pictures. */
+    .story-row > .photo.photo-wide {
+      float: none;
+      width: 100%;
+      margin: 0 0 22px;
+    }
+    .photo .placeholder {
+      aspect-ratio: 4 / 3;
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      text-align: center;
+      background: #e7ebdf;
+    }
+    .placeholder span { color: var(--leaf); font-size: 25px; }
+    .placeholder small { font: 11px/1.6 Arial, sans-serif; letter-spacing: 1px; margin-top: 8px; }
+    h2 { margin: 0 0 12px; font-size: 28px; font-weight: normal; font-style: italic; line-height: 1.25; }
+    .story p { margin: 0; font-size: 18px; }
+    .story > h2 { margin-bottom: 20px; break-after: avoid; }
+    .story-text p + p { margin-top: 1em; }
+    footer { margin: 46px auto 0; max-width: 470px; text-align: center; }
+    footer p { margin: 0 0 18px; font-style: italic; font-size: 18px; }
+    .signature { font-size: 23px; }
+    /* Narrow windows: keep photos beside the text, with smaller gutters. */
+    @media screen and (max-width: 700px) {
+      body { padding: 0; }
+      .newsletter { padding: 95px 28px; }
+      .story { padding: 28px 0; }
+      .story-row { --photo-gap: 16px; }
+      .photo img, .photo .placeholder { border-width: 4px; }
+      .photo .placeholder { min-height: 120px; padding: 12px; }
+      .placeholder span { font-size: 19px; }
+      .story h2 { font-size: 23px; }
+      .story p { font-size: 16px; }
+      header { margin-bottom: 32px; }
+    }
+    /* Print or Save as PDF from your browser. Enable background graphics
+       in the print dialog to preserve the blue background and leaf colors. */
+    @media print {
+      @page { size: letter; margin: 0.35in; }
+      body { padding: 0; background: white; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .newsletter { max-width: none; padding: 110px 45px; box-shadow: none; }
+      header { margin-bottom: 25px; }
+      h1 { font-size: 38px; }
+      .intro { margin-top: 18px; font-size: 13px; }
+      .story { padding: 18px 0; }
+      .story-row { --photo-gap: 25px; break-inside: avoid; }
+      .story p { font-size: 14px; }
+      h2 { font-size: 23px; }
+      .placeholder { min-height: 115px; }
+      footer { margin-top: 22px; break-inside: avoid; }
+      footer p { font-size: 14px; }
+      .signature { font-size: 19px; }
+    }
+
+    /* Photo skeletons reserve each image's real dimensions to prevent jumps.
+       Shimmer stays inside the ivory photo frames, never across the margins.
+       Text remains readable immediately; images load independently. */
+    .photo img {
+      background: #e4e9df;
+    }
+    .photo img.is-loading {
+      background: linear-gradient(105deg, #e4e9df 25%, #fffbed 45%, #e4e9df 65%);
+      background-size: 250% 100%;
+      animation: photo-shimmer 1.8s ease-in-out infinite;
+      color: transparent;
+    }
+    .photo img.load-failed {
+      color: var(--ink);
+      background: #e4e9df;
+      font: 14px/1.5 Georgia, serif;
+    }
+    @keyframes photo-shimmer {
+      from { background-position: 100% 0; }
+      to { background-position: -100% 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .photo img.is-loading { animation: none; }
+    }
+    @media print {
+      .photo img.is-loading { animation: none; background: #e4e9df; }
+    }
+  </style>
+</head>
+<body>
+  <article class="newsletter">
+    <!-- Decorative transparent PNG: top border and rotated bottom border. -->
+    <img class="botanical botanical-top" src="holly-border.png" alt="" aria-hidden="true" width="2172" height="724" decoding="async">
+    <img class="botanical botanical-bottom" src="holly-border.png" alt="" aria-hidden="true" width="2172" height="724" decoding="async">
+
+    <!-- EDIT: year, heading, names, and your opening message. -->
+    <header>
+      <p class="eyebrow">Our Christmas Newsletter · 2026</p>
+      <h1>A year to remember</h1>
+      <p class="subtitle">The Goldenbergs</p>
+    </header>
+
+    <main>
+      <!-- SECTION 1: Put your picture in the same folder as this HTML file.
+           Replace the entire <div class="placeholder">...</div> with:
+           <img src="favorite-moment.jpg" alt="Describe your picture here">
+           Change the filename to match your image. Keep the <figure> wrapper. -->
+      <section class="story">
+        <h2>Life and Work</h2>
+        <div class="story-row">
+        <figure class="photo">
+          <div class="placeholder"><span>Kitties</span><small>ADD YOUR PHOTO HERE</small></div>
+        </figure>
+        <div class="story-text">
+          <p>We're still living in Worcester with our 2 precious kitties - Twix and Charlie. Both are getting cuddlier and needier by the day.</p>
+          <p>Alec is still working for Siemen's doing HVAC controls, but got a promotion this year to Commissioning Technician. Nicole is on the tail end of her PhD program at UMass Medical School.</p>
+        </div>
+        </div>
+
+        <div class="story-row">
+        <figure class="photo photo-landscape">
+          <img src="new_car.jpg" alt="New Car!!" width="5712" height="4284" decoding="async">
+        </figure>
+        <div class="story-text">
+          <p>We also made our first "big kid" purchase - a brand new car for Alec! It's a hybrid, so I'm still not used to the sound of a UFO pulling into our driveway after work, but it's a huge upgrade from the Buick!</p>
+        </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: Replace the placeholder with your image, just as above.
+           Example: <img src="adventure.jpg" alt="Us on our favorite trip"> -->
+      <section class="story">
+        <h2>This year's adventures</h2>
+        <div class="story-row">
+        <figure class="photo photo-landscape">
+          <img src="florida.jpg" alt="Us with Maya in Florida" width="5712" height="4284" decoding="async">
+        </figure>
+        <div class="story-text">
+
+          <p>In March, we got to escape the New England winter and visit Clearwater Beach, Florida with Nicole's family. We got to spend an extra-long weekend beaching and boating with the whole family, plus their doggos</p>
+        </div>
+        </div>
+        <div class="story-row">
+        <figure class="photo photo-camping">
+          <img src="june_camping.png" alt="June Camping" width="2316" height="3088" decoding="async">
+          <img src="october_camping.jpg" alt="October Camping" width="4284" height="5712" decoding="async">
+          <!-- Replace the placeholder below with your landscape photo:
+               <img class="photo-bottom" src="kinsman_summit.png" alt="Mountain views from our camping trip" width="5712" height="4284" decoding="async">
+               Keep class="photo-bottom" so it spans both upper photos. -->
+          <img class="photo-bottom" src="kinsman_summit.jpg" alt="Mountain views from our camping trip" width="5712" height="4284" decoding="async">
+        </figure>
+        <div class="story-text">
+          <p>We ventured up to New Hampshire a few times over the summer for the mountains; camping and hiking. In June, we went just the two of us where we hiked all of Franconia Ridge, summiting Flume, Liberty, Lincoln, and Lafayette in one go. We got rained on, pelted with hail (while in the clouds), and almost blown of the mountain..depending on which of us you ask you will get a different story of how fun it truly was. Alec went up for a boys trip in August for a repeat of Cannon. Many burgers were devoured and a few games of Magic with very few vegetables (as is the way). We went up again in October with friends and hiked the Kinsmans and got some of the best foliage we've ever seen, plus some amazing views from the top. It had lovely views but man do those old river beds get annoying</p>
+        </div>
+        </div>
+        <div class="story-row">
+        <figure class="photo photo-landscape">
+          <img src="wedding.png" alt="Andrew and Emma's wedding" width="3900" height="2600" decoding="async">
+        </figure>
+        <div class="story-text">
+          <p>We had another extra-long weekend in July on the Jersey Shore to attend the wedding of Nicole's brother, Andrew, and his wife Emma. We had a great time exploring LBI, hitting the beach, and partying it up at the wedding. Somehow despite tornado warnings, flash flooding, and hail the days prior, Emma's homemade anti-rain spell kept the day clear. </p>
+        </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3
+           Example: <img src="christmas.jpg" alt="Our decorated Christmas tree"> -->
+      <section class="story">
+        <h2>Races</h2>
+        <div class="story-row">
+        <figure class="photo photo-landscape">
+          <img src="barre.png" alt="Barre Sprint" width="4284" height="3213" decoding="async">
+        </figure>
+        <div class="story-text">
+
+          <p>As usual, we did Spartan Races in Barre, MA and Killington, VT. Alec placed 1st in his age group in both the Sprint and Super distances at Barre. Nicole placed 3rd in the Super. At Killington, Alec decided to race with Nicole, but with a 20 lb weight vest (his reasoning was that it was 20 extra pounds of fun). Nicole still managed to place 3rd in her age group!</p>
+        </div>
+        </div>
+        <div class="story-row">
+        <figure class="photo">
+          <img src="tri.png" alt="Sprint Triathlon" width="1536" height="2048" decoding="async">
+        </figure>
+        <div class="story-text">
+          <p>This year, Nicole decided to start training for triathlons. She placed 2nd in her age group at a sprint triathlon in June, then completed an olympic triathlon in Hyannis in September. Now, she's gearing up to start training for a half Ironman next summer (- Alec here, No I am not forcing her to do this and she actually is trying to get me to do it...send help...my swimming is essentially controlled drowning). Also to note. Nicole is now offically faster than Alec as she has broken 2 hours in a half marathon during training and Alec has yet to do so. </p>
+        </div>
+        </div>
+        <div class="story-row">
+        <figure class="photo">
+          <img src="lifting.png" alt="Alec Deadlift" width="1536" height="2048" decoding="async">
+        </figure>
+        <div class="story-text">
+          <p>Alec is continuing pursuing speed and power in the gym and on the trails and roads. He managed to get back to a 475lb deadlift and a 5:06 mile. Believe me, moving that fast as a 190lb man is way harder than when I was 165lb in High school. I feel like a truck. </p>
+        </div>
+        </div>
+      </section>
+
+       <!-- SECTION 4:
+           Example: <img src="christmas.jpg" alt="Our decorated Christmas tree"> -->
+      <section class="story">
+        <h2>Local adventures</h2>
+        <div class="story-row">
+        <figure class="photo">
+          <img src="picking.png" alt="Nicole picking dinosaur kale" width="1536" height="2048" decoding="async">
+          <img src="haul.png" alt="The entire haul" width="2564" height="3419" decoding="async">
+        </figure>
+        <div class="story-text">
+          <p>This summer, we got a CSA subscription for the first time (shout out to Stillman's Farm! Plz sponsor us). And it came with the perk of being allowed to go around the farm at the end of the season and glean anything that would get taken out by the frost. At the end of the day, we had about 400 lbs of produce that we spent most of October eating, giving away, or canning. If anyone wants hot sauce, apple sauce, or raspberry jam, let us know!</p>
+        </div>
+        </div>
+
+        <div class="story-row">
+        <figure class="photo">
+          <img src="sox.png" alt="Fenway" width="3024" height="4032" decoding="async">
+        </figure>
+        <div class="story-text">
+          <p>We also got a VIP experience at a Red Sox game over the summer! We got to watch the players warm up, got an autographed ball from Trevor Story, and got a shout out on the big screen during the 6th inning! Huge thanks to TMF, the Red Sox, and the Our Story's Salute team for making it happen</p>
+        </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4:
+           Example: <img src="christmas.jpg" alt="Our decorated Christmas tree"> -->
+      <section class="story">
+        <h2>Movie Nights and Game Nights</h2>
+        <div class="story-row">
+        <figure class="photo">
+          <img src="game_night.png" alt="Charlie at game night" width="4121" height="5495" decoding="async">
+        </figure>
+        <div class="story-text">
+          <p> Can we even count the passing of a year if we don't watch The Lord of the Rings (Extended Edition) at least once? And why not do it in style? Like with themed foods for every movie? And Alec's commentary (which was offered to be muted but was actually appreciated and lauded) of both behind the scenes and book lore (including the Silmarillion of course). Jack & Brit made it so that "This will be a night to remember." -Bilbo Baggins (It was a 12 hr day) </p>
+          <p> We are continuing to have with game nights with friends from 7 Wonders to Magic to Dead of Winter. Though Mike's most recent BETRAYAL may have killed not only our whole party but the mood that night. </p>
+        </div>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- EDIT: closing message and signature. -->
+    <footer>
+      <p>We’re so thankful for the family and friends who have shared in our journey. Cheers to all the happy couples weddings we went to this year. They were to DIE for. Wishing you a season filled with love and a New Year full of possibility.</p>
+      <p class="signature">Lots of love,<br>Alec and Nicole</p>
+    </footer>
+  </article>
+
+  <script>
+    // Only photos still loading get a skeleton. Cached images appear at once.
+    // Both success and failure stop the animation; no image blocks the page.
+    document.querySelectorAll('.photo img').forEach((photo) => {
+      const finish = () => {
+        photo.classList.remove('is-loading');
+        photo.classList.toggle('load-failed', photo.naturalWidth === 0);
+        photo.removeAttribute('aria-busy');
+      };
+      if (photo.complete) {
+        finish();
+      } else {
+        photo.classList.add('is-loading');
+        photo.setAttribute('aria-busy', 'true');
+        photo.addEventListener('load', finish, { once: true });
+        photo.addEventListener('error', finish, { once: true });
+      }
+    });
+  </script>
+</body>
+</html>
